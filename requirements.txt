@@ -1,0 +1,9 @@
+django
+django-restframework
+drf_yasg
+psycopg2-binary
+python-dotenv
+gunicorn
+waitress
+redis
+django-redis
