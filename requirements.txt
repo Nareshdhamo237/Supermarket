@@ -7,3 +7,4 @@ gunicorn
 waitress
 redis
 django-redis
+fastapi
