@@ -1,0 +1,54 @@
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        skipDefaultCheckout(true)
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code'
+                checkout scm
+            }
+        }
+
+        stage('Python Environment') {
+            steps {
+                bat 'python --version'
+                bat 'python -m pip --version'
+                bat 'python -m pip install --upgrade pip'
+                bat 'python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Django Validation') {
+            steps {
+                bat 'python manage.py check'
+            }
+        }
+
+        stage('Unit Testing') {
+            steps {
+                bat 'python manage.py test'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Django CI Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Django CI Pipeline failed'
+        }
+
+        always {
+            echo 'Pipeline execution finished'
+        }
+    }
+}
