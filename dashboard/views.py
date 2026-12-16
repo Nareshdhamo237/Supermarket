@@ -18,4 +18,5 @@ class ProductDetails(APIView):
 
 class ProductSize(APIView):
     def get(self,request):
-        return Response()
+        Size= ["S","M","L","XL","XXL"]
+        return Response({"Size":Size})
