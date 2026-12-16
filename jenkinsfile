@@ -36,6 +36,9 @@ pipeline {
                 bat 'python manage.py test'
             }
         }
+        stage('Deploy App'){
+            bat 'waitress-serve --listen=0.0.0.0:8000 config.wsgi:application'
+        }
     }
 
     post {
