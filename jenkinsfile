@@ -36,23 +36,23 @@ pipeline {
             }
         }
         stage('Deploy App'){
-            steps{
-            bat 'waitress-serve --listen=0.0.0.0:8000 config.wsgi:application'
+            steps {
+                bat 'waitress-serve --listen=0.0.0.0:8000 config.wsgi:application'
+            }
         }
-    }
 
-    post {
-        success {
+        post {
+            success {
             echo 'Django CI Pipeline completed successfully'
-        }
+            }
 
-        failure {
+            failure {
             echo 'Django CI Pipeline failed'
-        }
+            }
 
-        always {
+            always {
             echo 'Pipeline execution finished'
+            }
         }
     }
-}
 }
