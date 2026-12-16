@@ -31,5 +31,6 @@ swagger_view = get_schema_view(openapi.Info(title="Super Market",
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("swagger/",swagger_view.with_ui('swagger',cache_timeout=0),name='schema-swagger-ui'),
-    path('dashboard/',include('dashboard.urls'))
+    path('dashboard/',include('dashboard.urls')),
+    path('useradmin/',include('admin.urls'))
 ]
