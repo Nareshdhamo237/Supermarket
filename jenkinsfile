@@ -35,13 +35,40 @@ pipeline {
                 bat 'python manage.py test'
             }
         }
-        stage('Deploy App'){
+        // stage('Deploy App'){
+        //     steps {
+        //         bat '''
+        //             start "Django Waitress" /B waitress-serve --listen=0.0.0.0:8020 config.wsgi:application
+        //         '''
+        //     }
+        // }
+
+        stage('Deploy App') {
             steps {
+                echo 'Deploying Django Application'
+
                 bat '''
-                    start "Django Waitress" /B waitress-serve --listen=0.0.0.0:8020 config.wsgi:application
+                    if not exist logs mkdir logs
+
+                    echo Starting Waitress...
+
+                    start "" /B cmd /c "python -c ""from waitress import serve; from config.wsgi import application; serve(application, host='0.0.0.0', port=8000)"" > logs\\waitress.log 2>&1"
+
+                    timeout /t 5 /nobreak
+
+                    netstat -ano | findstr :8000
+
+                    if errorlevel 1 (
+                        echo ERROR: Django server failed to start.
+                        type logs\\waitress.log
+                        exit /b 1
+                    )
+
+                    echo Django server is listening on port 8000.
                 '''
             }
         }
+
     }      
 
     post {
