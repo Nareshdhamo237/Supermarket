@@ -40,19 +40,19 @@ pipeline {
                 bat 'waitress-serve --listen=0.0.0.0:8000 config.wsgi:application'
             }
         }
+    }    
 
-        post {
-            success {
-            echo 'Django CI Pipeline completed successfully'
-            }
+    post {
+        success {
+        echo 'Django CI Pipeline completed successfully'
+        }
 
-            failure {
-            echo 'Django CI Pipeline failed'
-            }
+        failure {
+        echo 'Django CI Pipeline failed'
+        }
 
-            always {
-            echo 'Pipeline execution finished'
-            }
+        always {
+        echo 'Pipeline execution finished'
         }
     }
 }
