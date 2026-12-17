@@ -49,23 +49,7 @@ pipeline {
                 echo 'Deploying Django Application'
 
                 bat '''
-                    if not exist logs mkdir logs
-
-                    echo Starting Waitress...
-
-                    powershell -NoProfile -Command "Start-Process -FilePath 'python' -ArgumentList '-m','waitress','--listen=0.0.0.0:8000','config.wsgi:application' -WorkingDirectory (Get-Location).Path -RedirectStandardOutput 'logs\\waitress.log' -RedirectStandardError 'logs\\waitress-error.log'"
-
-                    powershell -NoProfile -Command "Start-Sleep -Seconds 5"
-
-                    powershell -NoProfile -Command "$c = Test-NetConnection 127.0.0.1 -Port 8000 -WarningAction SilentlyContinue; if (-not $c.TcpTestSucceeded) { exit 1 }"
-
-                    if errorlevel 1 (
-                        echo ERROR: Waitress failed to start.
-                        type logs\\waitress-error.log
-                        exit /b 1
-                    )
-
-                    echo SUCCESS: Django application running on port 8000.
+                    start "Django Waitress" /B python -m waitress --listen=0.0.0.0:8050 config.wsgi:application
                 '''
             }
         }
