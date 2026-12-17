@@ -43,6 +43,7 @@ pipeline {
         //     }
         // }
 
+        
         stage('Deploy App') {
             steps {
                 echo 'Deploying Django Application'
@@ -52,23 +53,22 @@ pipeline {
 
                     echo Starting Waitress...
 
-                    start "" /B cmd /c "python -c ""from waitress import serve; from config.wsgi import application; serve(application, host='0.0.0.0', port=8000)"" > logs\\waitress.log 2>&1"
+                    powershell -NoProfile -Command "Start-Process -FilePath 'python' -ArgumentList '-m','waitress','--listen=0.0.0.0:8000','config.wsgi:application' -WorkingDirectory (Get-Location).Path -RedirectStandardOutput 'logs\\waitress.log' -RedirectStandardError 'logs\\waitress-error.log'"
 
-                    timeout /t 5 /nobreak
+                    powershell -NoProfile -Command "Start-Sleep -Seconds 5"
 
-                    netstat -ano | findstr :8000
+                    powershell -NoProfile -Command "$c = Test-NetConnection 127.0.0.1 -Port 8000 -WarningAction SilentlyContinue; if (-not $c.TcpTestSucceeded) { exit 1 }"
 
                     if errorlevel 1 (
-                        echo ERROR: Django server failed to start.
-                        type logs\\waitress.log
+                        echo ERROR: Waitress failed to start.
+                        type logs\\waitress-error.log
                         exit /b 1
                     )
 
-                    echo Django server is listening on port 8000.
+                    echo SUCCESS: Django application running on port 8000.
                 '''
             }
         }
-
     }      
 
     post {
